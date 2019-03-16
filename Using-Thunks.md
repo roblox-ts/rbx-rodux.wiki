@@ -8,6 +8,17 @@ Below is a simple example of how it's done.
 ```ts
 const MyStore = Rodux.Store(rootReducer, preloadedState, [Rodux.thunkMiddleware]);
 
-MyStore.dispatch((store: typeof MyStore) => {
+MyStore.dispatch<typeof MyStore>(store => {
     // can use store.dispatch 👍 
 });
+```
+
+If you want to make the type separate, you can use `type`.
+```ts
+const MyStore = Rodux.Store(rootReducer, preloadedState, [Rodux.thunkMiddleware]);
+type MyStoreType = typeof MyStore;
+
+MyStore.dispatch<MyStoreType>(store => {
+    // can use store.dispatch 👍 
+});
+```
