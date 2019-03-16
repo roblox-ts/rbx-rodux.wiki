@@ -1,0 +1,10 @@
+It's simple. Just add `Rodux.thunkMiddleware` to your middleware array, then explicitly define a function with the parameter type, that of which matches the store (`typeof MyStore`) - which should be something along the lines of `EnhancedStore<StoreType, ActionTypes, Rodux.ThunkMiddleware>`, but using `typeof MyStore` will save you from having to figure out the exact type.
+
+
+Below is a simple example of how it's done.
+```ts
+const MyStore = Rodux.Store(rootReducer, preloadedState, [Rodux.thunkMiddleware]);
+
+MyStore.dispatch((store: typeof MyStore) => {
+    // can use store.dispatch 👍 
+});
